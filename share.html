@@ -3,323 +3,202 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>醉月坊：子时三盏 · 手机 H5 扫码试玩</title>
+  <title>醉月坊：子时三盏</title>
   <link rel="icon" href="./assets/vessels/clay_bowl.png" type="image/png" />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/tavern-running.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/tavern-title-ui.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/tavern-chapter.woff2" crossorigin />
   <style>
     @font-face { font-family: 'Tavern Running'; src: url('./assets/fonts/tavern-running.woff2') format('woff2'); font-display: block; }
     @font-face { font-family: 'Tavern Title UI'; src: url('./assets/fonts/tavern-title-ui.woff2') format('woff2'); font-display: block; }
-    @font-face { font-family: 'Tavern Chapter'; src: url('./assets/fonts/tavern-chapter.woff2') format('woff2'); font-display: swap; }
+    @font-face { font-family: 'Tavern Chapter'; src: url('./assets/fonts/tavern-chapter.woff2') format('woff2'); font-display: block; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100dvh;
-      background: radial-gradient(circle at 50% 18%, #281b12 0%, #100c09 62%, #090706 100%);
+    html, body {
+      height: 100%;
+      background: #080605;
       color: #f3e4c4;
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Songti SC", serif;
+      font-family: "Songti SC", "STSong", "PingFang SC", serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
       display: flex;
       justify-content: center;
-      padding: max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+      align-items: stretch;
     }
-    .card {
-      width: 100%;
-      max-width: 420px;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #140f0c;
-      border: 1px solid rgba(215, 179, 122, 0.28);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    }
-    .hero {
+    .poster {
       position: relative;
-      height: 280px;
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
       overflow: hidden;
+      background: #080605;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       align-items: center;
       text-align: center;
-      padding: 20px 18px 22px;
+      padding: max(36px, env(safe-area-inset-top)) 28px max(40px, env(safe-area-inset-bottom));
     }
-    .hero img {
+    .bg {
       position: absolute;
-      inset: 0;
+      inset: 0 0 auto 0;
       width: 100%;
-      height: 100%;
+      height: 62%;
       object-fit: cover;
-      object-position: 55% center;
+      object-position: 55% 28%;
+      opacity: 0.88;
+      pointer-events: none;
     }
-    .hero::after {
-      content: '';
+    .veil {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(14,10,8,0.12) 0%, rgba(14,10,8,0.45) 48%, rgba(20,15,12,0.98) 100%);
+      pointer-events: none;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(8, 6, 5, 0.22) 0%,
+          rgba(8, 6, 5, 0.08) 24%,
+          rgba(8, 6, 5, 0.72) 48%,
+          rgba(8, 6, 5, 0.97) 62%,
+          #080605 100%
+        );
     }
-    .hero-content { position: relative; z-index: 1; }
-    .hero h1 {
+    .content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .genre {
+      font-size: 12px;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      color: rgba(226, 193, 140, 0.76);
+      margin-bottom: 14px;
+    }
+    h1 {
       font-family: 'Tavern Running', serif;
-      font-size: 52px;
+      font-size: clamp(64px, 18vw, 82px);
       font-weight: 400;
       letter-spacing: 0.08em;
+      text-indent: 0.08em;
+      line-height: 1.02;
       color: #f6e4bc;
-      text-shadow: 0 4px 16px rgba(0,0,0,0.85);
-      line-height: 1.05;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.9);
     }
-    .hero .sub {
+    .subtitle {
       font-family: 'Tavern Title UI', serif;
-      margin-top: 6px;
-      font-size: 18px;
-      letter-spacing: 0.28em;
-      text-indent: 0.28em;
+      margin-top: 10px;
+      font-size: 21px;
+      letter-spacing: 0.38em;
+      text-indent: 0.38em;
       color: #dfb478;
     }
-    .hero .tagline {
-      margin-top: 12px;
-      font-size: 13.5px;
-      color: #d9c7a6;
-      letter-spacing: 0.06em;
+    .tagline {
+      margin-top: 26px;
+      font-size: 14.5px;
+      letter-spacing: 0.12em;
+      color: rgba(240, 224, 194, 0.86);
+      line-height: 1.8;
     }
-    .body { padding: 18px 20px 22px; }
-    .acts {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
+    .hairline {
+      width: 36px;
+      height: 1px;
+      margin: 26px 0 22px;
+      background: linear-gradient(90deg, transparent, rgba(223, 180, 120, 0.55), transparent);
     }
-    .act {
-      background: rgba(255, 224, 174, 0.05);
-      border: 1px solid rgba(215, 179, 122, 0.16);
-      border-radius: 10px;
-      padding: 10px 6px;
-      text-align: center;
+    .trilogy-spirit {
+      font-size: 13px;
+      letter-spacing: 0.42em;
+      text-indent: 0.42em;
+      color: rgba(223, 180, 120, 0.82);
+      margin-bottom: 10px;
     }
-    .act b {
-      display: block;
+    .trilogy-acts {
       font-family: 'Tavern Chapter', serif;
-      font-size: 16px;
-      font-weight: 400;
-      color: #efd4a2;
-      margin-bottom: 3px;
+      font-size: 19px;
+      letter-spacing: 0.14em;
+      color: rgba(244, 226, 187, 0.92);
+      line-height: 1.6;
     }
-    .act span { font-size: 11px; color: #b7a283; }
-    .badges {
+    .qr-section {
+      margin-top: 38px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-    .badges span {
-      font-size: 11.5px;
-      color: #cfb78f;
-      background: rgba(215, 179, 122, 0.1);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .qr-box {
-      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 14px;
-      background: rgba(255, 240, 210, 0.04);
-      border: 1px solid rgba(215, 179, 122, 0.22);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
+      gap: 12px;
     }
-    .qr-wrap {
-      flex: none;
+    .qr-link {
+      display: block;
       width: 112px;
       height: 112px;
-      background: #fff9ee;
       padding: 6px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
+      background: #f7efe0;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
     }
-    .qr-wrap img, .qr-wrap canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
-    .qr-info h2 { font-size: 15px; color: #f2dfb8; margin-bottom: 6px; font-weight: 600; }
-    .qr-info p { font-size: 12.5px; color: #bba88b; line-height: 1.55; }
-    .actions { display: grid; gap: 10px; }
-    .btn {
-      appearance: none;
-      border: 0;
-      border-radius: 11px;
-      padding: 13px 16px;
-      font-size: 15px;
-      cursor: pointer;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 500;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+    .qr-link img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
     }
-    .btn:active { transform: scale(0.985); }
-    .btn-primary {
-      background: linear-gradient(135deg, #c9944e, #9c6628);
-      color: #160e08;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-    }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-ghost {
-      background: rgba(215, 179, 122, 0.12);
-      color: #ebd6b0;
-      border: 1px solid rgba(215, 179, 122, 0.24);
-      font-size: 13.5px;
-      padding: 11px 10px;
-    }
-    .toast {
-      margin-top: 10px;
-      text-align: center;
+    .qr-caption {
       font-size: 12.5px;
-      color: #e4ba77;
-      min-height: 18px;
+      letter-spacing: 0.24em;
+      text-indent: 0.24em;
+      color: rgba(215, 193, 158, 0.78);
     }
     .stats {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(215, 179, 122, 0.22);
-      font-size: 12px;
-      color: #a99578;
+      margin-top: 22px;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: rgba(196, 173, 138, 0.7);
       display: none;
-      justify-content: space-between;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 6px;
+      justify-content: center;
     }
     .stats.show { display: flex; }
-    .stats b { color: #f0d098; }
+    .stats b { color: #f0d098; font-weight: 500; }
   </style>
 </head>
 <body>
-  <article class="card">
-    <div class="hero">
-      <img src="./assets/hd/midnight_tavern.webp" alt="醉月坊" crossorigin="anonymous" id="heroImg" />
-      <div class="hero-content">
-        <h1>醉月坊</h1>
-        <p class="sub">子时三盏</p>
-        <p class="tagline">史书不曾改写，今夜且许故人一场好梦。</p>
+  <main class="poster">
+    <img class="bg" src="./assets/hd/midnight_tavern.webp" alt="" />
+    <div class="veil" aria-hidden="true"></div>
+    <div class="content">
+      <p class="genre">2D 国风互动叙事</p>
+      <h1>醉月坊</h1>
+      <p class="subtitle">子时三盏</p>
+      <p class="tagline">史书不曾改写，今夜且许故人一场好梦。</p>
+      <div class="hairline" aria-hidden="true"></div>
+      <p class="trilogy-spirit">情 · 意 · 灵</p>
+      <p class="trilogy-acts">沈园旧梦 · 衔杯故人 · 倾杯乐停</p>
+      <div class="qr-section">
+        <a class="qr-link" id="qrLink" href="./" aria-label="微信扫码，推门入座">
+          <img id="qrImg" alt="扫码进入醉月坊：子时三盏" />
+        </a>
+        <p class="qr-caption">微信扫码 · 推门入座</p>
       </div>
-    </div>
-    <div class="body">
-      <div class="acts">
-        <div class="act"><b>沈园旧梦</b><span>南宋 · 唐婉 陆游</span></div>
-        <div class="act"><b>衔杯故人</b><span>西汉 · 李陵 司马迁</span></div>
-        <div class="act"><b>倾杯乐停</b><span>盛唐 · 舞马 驯马师</span></div>
-      </div>
-      <div class="badges">
-        <span>2D 国风互动叙事</span>
-        <span>全程配音 + 古琴</span>
-        <span>手机 / 电脑免安装直玩</span>
-      </div>
-      <div class="qr-box">
-        <div class="qr-wrap" id="qrWrap"></div>
-        <div class="qr-info">
-          <h2>微信扫码 · 推门入座</h2>
-          <p>支持长按保存朋友圈海报，好友扫码即可在手机直接游玩，建议开启声音体验（约 6–8 分钟）。</p>
-        </div>
-      </div>
-      <div class="actions">
-        <a class="btn btn-primary" id="playLink" href="./">推门进入《醉月坊》 ›</a>
-        <div class="btn-row">
-          <button class="btn btn-ghost" type="button" id="savePosterBtn">保存朋友圈海报</button>
-          <button class="btn btn-ghost" type="button" id="copyBtn">复制试玩链接</button>
-        </div>
-      </div>
-      <div class="toast" id="toast"></div>
       <div class="stats" id="statsPanel">
-        <span>访客 UV <b id="sUv">-</b></span>
-        <span>浏览 PV <b id="sPv">-</b></span>
-        <span>推门开玩 <b id="sEnter">-</b></span>
-        <span>完整通关 <b id="sFinale">-</b></span>
+        <span>访客 <b id="sUv">-</b></span>
+        <span>浏览 <b id="sPv">-</b></span>
+        <span>开玩 <b id="sEnter">-</b></span>
+        <span>通关 <b id="sFinale">-</b></span>
       </div>
     </div>
-  </article>
+  </main>
 
   <script>
     const gameUrl = new URL('./', window.location.href).href;
-    document.getElementById('playLink').href = gameUrl;
+    document.getElementById('qrLink').href = gameUrl;
+    document.getElementById('qrImg').src =
+      'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=4&color=120d0a&bgcolor=f7efe0&data='
+      + encodeURIComponent(gameUrl);
 
-    // 使用多源稳定 QR 渲染（优先高速离线/国内可读二维码接口，降级备选）
-    const qrApi = 'https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=6&color=1a120b&bgcolor=fff9ee&data=' + encodeURIComponent(gameUrl);
-    const qrImg = new Image();
-    qrImg.crossOrigin = 'anonymous';
-    qrImg.alt = '扫码进入醉月坊：子时三盏';
-    qrImg.src = qrApi;
-    document.getElementById('qrWrap').appendChild(qrImg);
-
-    const toast = (msg) => {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2600);
-    };
-
-    document.getElementById('copyBtn').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(gameUrl);
-        toast('已复制游戏网址，可直接发微信/朋友圈');
-      } catch {
-        prompt('请复制下方游戏网址：', gameUrl);
-      }
-    });
-
-    // 合成 1080×1920 朋友圈竖版海报 PNG
-    document.getElementById('savePosterBtn').addEventListener('click', () => {
-      try {
-        const c = document.createElement('canvas');
-        c.width = 1080; c.height = 1920;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#120d0a';
-        ctx.fillRect(0, 0, 1080, 1920);
-
-        const bg = document.getElementById('heroImg');
-        if (bg.complete && bg.naturalWidth) {
-          const scale = Math.max(1080 / bg.naturalWidth, 1180 / bg.naturalHeight);
-          const w = bg.naturalWidth * scale, h = bg.naturalHeight * scale;
-          ctx.drawImage(bg, (1080 - w) / 2, 0, w, h);
-        }
-        const g = ctx.createLinearGradient(0, 500, 0, 1260);
-        g.addColorStop(0, 'rgba(18,13,10,0)');
-        g.addColorStop(0.55, 'rgba(18,13,10,0.82)');
-        g.addColorStop(1, '#120d0a');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 500, 1080, 760);
-
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#f6e4bc';
-        ctx.font = '126px "Tavern Running", serif';
-        ctx.fillText('醉月坊', 540, 1050);
-
-        ctx.fillStyle = '#dfb478';
-        ctx.font = '44px "Tavern Title UI", serif';
-        ctx.fillText('子 时 三 盏', 540, 1125);
-
-        ctx.fillStyle = '#d9c7a6';
-        ctx.font = '32px "PingFang SC", serif';
-        ctx.fillText('史书不曾改写，今夜且许故人一场好梦。', 540, 1215);
-
-        ctx.fillStyle = '#bfa682';
-        ctx.font = '26px "PingFang SC", serif';
-        ctx.fillText('沈园旧梦  ·  衔杯故人  ·  倾杯乐停', 540, 1285);
-        ctx.fillText('2D 国风互动叙事  |  全程配音与古琴  |  免安装手机直玩', 540, 1340);
-
-        // 二维码底框
-        ctx.fillStyle = '#fff9ee';
-        ctx.fillRect(390, 1425, 300, 300);
-        if (qrImg.complete && qrImg.naturalWidth) {
-          ctx.drawImage(qrImg, 405, 1440, 270, 270);
-        }
-        ctx.fillStyle = '#e7c994';
-        ctx.font = '28px "PingFang SC", serif';
-        ctx.fillText('长按识别或微信扫码 · 推门入座', 540, 1790);
-
-        const a = document.createElement('a');
-        a.download = '醉月坊-子时三盏-朋友圈扫码海报.png';
-        a.href = c.toDataURL('image/png');
-        a.click();
-        toast('已生成朋友圈高清海报（含二维码）');
-      } catch {
-        toast('当前环境不支持直接导出，可直接手机截屏分享');
-      }
-    });
-
-    // 访问 share.html?stats=1 可直接查看实时游玩统计
     if (new URLSearchParams(location.search).get('stats') === '1') {
       document.getElementById('statsPanel').classList.add('show');
       const post = (u) => fetch('https://events.vercount.one/api/v2/log', {
