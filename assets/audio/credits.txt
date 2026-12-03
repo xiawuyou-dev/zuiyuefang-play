@@ -1,0 +1,14 @@
+《醉月坊：子时三盏》配乐来源
+
+开场与第一幕  《等待故人》，Suno 生成，游戏内使用循环剪辑。
+第二幕  《浮光》古琴录音，演奏者薷袆_古琴，截取自首段重拨。
+第三幕《倾杯乐》响起时  《酒狂》，成公亮古琴录音。
+第三幕停乐安抚后至尾声  《清静古风（轻音乐）》，原调音乐（`horse-release.m4a`）。
+唱片资料 https://www.abcrecord.com/all-cds/%E5%8F%A4%E7%90%B4%E7%BB%9D%E5%93%8D-%E6%88%90%E5%85%AC%E4%BA%AE.html
+
+场景音效
+马叫《温顺轻嘶呼应》由 Lemasson A、Remeuf K、Trabalon M、Cuir F、Hausberger M 的 S1 Sound 剪辑并柔化，许可证 CC BY 4.0。
+https://commons.wikimedia.org/wiki/File:Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s001.oga
+https://creativecommons.org/licenses/by/4.0/
+推门《厚重木门缓开带夜风脚步》由 stephan 的 Door handle creaking（公有领域）混合合成风声与脚步。
+https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg
