@@ -6,18 +6,18 @@
   <title>醉月坊：子时三盏</title>
   <link rel="icon" href="./assets/vessels/clay_bowl.png" type="image/png" />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/tavern-running.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/tavern-title-ui.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/tavern-share.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/tavern-chapter.woff2" crossorigin />
   <style>
     @font-face { font-family: 'Tavern Running'; src: url('./assets/fonts/tavern-running.woff2') format('woff2'); font-display: block; }
-    @font-face { font-family: 'Tavern Title UI'; src: url('./assets/fonts/tavern-title-ui.woff2') format('woff2'); font-display: block; }
+    @font-face { font-family: 'Tavern Share'; src: url('./assets/fonts/tavern-share.woff2') format('woff2'); font-display: block; }
     @font-face { font-family: 'Tavern Chapter'; src: url('./assets/fonts/tavern-chapter.woff2') format('woff2'); font-display: block; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       min-height: 100%;
       background: #070504;
       color: #f3e4c4;
-      font-family: "Songti SC", "STSong", "PingFang SC", serif;
+      font-family: 'Tavern Share', "Songti SC", "STSong", serif;
       -webkit-font-smoothing: antialiased;
     }
     body {
@@ -74,12 +74,13 @@
       align-items: center;
     }
     .genre {
-      font-size: 11.5px;
-      letter-spacing: 0.38em;
-      text-indent: 0.38em;
-      color: rgba(235, 206, 156, 0.86);
+      font-family: 'Tavern Share', serif;
+      font-size: 13.5px;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      color: rgba(235, 206, 156, 0.88);
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     h1 {
       font-family: 'Tavern Running', serif;
@@ -92,40 +93,43 @@
       text-shadow: 0 6px 28px rgba(0, 0, 0, 0.95);
     }
     .subtitle {
-      font-family: 'Tavern Title UI', serif;
-      margin-top: 12px;
-      font-size: 20px;
+      font-family: 'Tavern Share', serif;
+      margin-top: 3px;
+      font-size: 21px;
       letter-spacing: 0.42em;
       text-indent: 0.42em;
       color: #dfb478;
       text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
     }
     .trilogy {
-      margin: clamp(34px, 6.5dvh, 64px) 0 clamp(32px, 6dvh, 56px);
-      gap: clamp(20px, 3.4dvh, 30px);
+      margin: clamp(32px, 6dvh, 60px) 0 clamp(30px, 5.5dvh, 52px);
+      gap: clamp(28px, 4.6dvh, 42px);
     }
     .chapter-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 0;
     }
     .chapter-tag {
-      font-size: 12px;
-      letter-spacing: 0.3em;
-      text-indent: 0.3em;
-      color: rgba(214, 173, 112, 0.78);
+      font-family: 'Tavern Share', serif;
+      font-size: 15px;
+      letter-spacing: 0.2em;
+      text-indent: 0.2em;
+      color: rgba(218, 177, 114, 0.82);
+      line-height: 1.15;
+      margin-bottom: -1px;
     }
     .chapter-name {
       font-family: 'Tavern Chapter', serif;
-      font-size: clamp(21px, 5.8vw, 25px);
+      font-size: clamp(22px, 6vw, 26px);
       letter-spacing: 0.22em;
       text-indent: 0.22em;
-      color: rgba(244, 226, 187, 0.94);
-      line-height: 1.3;
+      color: rgba(244, 226, 187, 0.95);
+      line-height: 1.25;
     }
     .footer {
-      gap: 20px;
+      gap: 18px;
     }
     .qr-link {
       display: block;
@@ -141,11 +145,12 @@
       display: block;
     }
     .tagline {
-      font-size: 13px;
-      letter-spacing: 0.16em;
-      text-indent: 0.16em;
-      color: rgba(226, 207, 174, 0.76);
-      line-height: 1.8;
+      font-family: 'Tavern Share', serif;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      text-indent: 0.12em;
+      color: rgba(232, 212, 178, 0.82);
+      line-height: 1.7;
     }
     .stats {
       margin-top: 6px;
